@@ -12,6 +12,8 @@ When it was localised for international markets as _Legend of the River King 2_,
 
 But even though the rumble hardware for it wasn't included, the code for it was still there. If the rom was flashed onto a cart like the one from [InsideGadgets](https://shop.insidegadgets.com/product/gameboy-4mb-32kb-fram-flash-cart-ultra-low-power/), it would rumble. And if the rom file was played on a third-party system that supported rumble, then that system would rumble as long as the system was aware that it _should_ rumble.
 
+And that's what this patch does: make third-party systems aware that it should rumble, as well as restoring the deleted main menu item that lets you turn rumble off.
+
 ## How to Do That?
 
 Download the .bps file from the releases. Apply it to a copy of the game using your favourite patcher. Play & hopefully enjoy.
