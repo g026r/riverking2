@@ -4,11 +4,11 @@
 
 When _Kawa no Nushi Tsuri 4_ was released in Japan, it came in a large yellow cartridge with rumble support.
 
-<img width="300" height="418" alt="Kawa no Nushi Tsuri 4" src="./imgs/big_yellow_cart.png" title="Shoo-bop-bop-bop-bop" />
+![big_yellow_cart.png](imgs/big_yellow_cart.png)
 
 When it was localised for international markets as _Legend of the River King 2_, it lost something in the process:
 
-<img width="300" alt="Legend of the River King 2" src="./imgs/us_release.png" />
+![us_release.png](imgs/us_release.png)
 
 But even though the rumble hardware for it wasn't included, the code for it was still there. If the rom was flashed onto a cart like the one from [InsideGadgets](https://shop.insidegadgets.com/product/gameboy-4mb-32kb-fram-flash-cart-ultra-low-power/), it would rumble. And if the rom file was played on a third-party system that supported rumble, then that system would rumble as long as the system was aware that it _should_ rumble.
 
@@ -35,15 +35,13 @@ The first is an issue with the header: the RHDN patch changes the cart's hardwar
 
 The second issue is slightly more involved: the Japanese release contained a 3rd menu item on the main menu screen that let you toggle rumble on and off.
 
-<img alt="Kawa no Nushi Tsuri 4 menu screen" src="./imgs/jpn_release.png" />
+![jpn_release.png](imgs/jpn_release.png)
 
 That menu item is still technically there in the international releases. You just can't see or select it.
 
 In order to make use of it, you need to change the value that tells the code how many menu items are present, as well as load in new graphics & swap them when you toggle the menu. (The original code did toggle one graphics tile. But it was in the middle of the line &mdash; hardly useful for an on/off indicator.)
 
-<img alt="Menu screen, rumble on" src="./imgs/rumble_on.png" />
-
-<img alt="Menu screen, rumble off" src="./imgs/rumble_off.png" />
+![rumble_on.png](imgs/rumble_on.png) ![rumble_off.png](imgs/rumble_off.png)
 
 ### Are There Any Limitations?
 
@@ -51,4 +49,4 @@ There's just one, really. If you check various lists, you'll see that _Legend of
 
 In keeping with that, this code does still show the third menu item when played on a Super Game Boy. But, similar to the Japanese release, changing it from "Off" is disabled.
 
-<img alt="Menu screen on Super Game Boy, rumble off and item disabled" src="./imgs/sgb.png" />
+![sgb.png](imgs/sgb.png)
