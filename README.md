@@ -16,7 +16,7 @@ And that's what this patch does: make third-party systems aware that it should r
 
 ## How to Do That?
 
-Download the .bps file from the releases. Apply it to a copy of the game using your favourite patcher. Play & hopefully enjoy.
+Download the .bps file from [the releases.](https://github.com/g026r/riverking2/releases/latest) Apply it to a copy of the game using your favourite patcher. Play & hopefully enjoy.
 
 ### I Don't Know How to Patch. Can You Give Me the ROM?
 
