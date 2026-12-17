@@ -30,25 +30,27 @@ In essence, Legend of the River King 2 still supports rumble. But [the cartridge
 
 The patch on RHDN has two issues that make it slightly less than the original Japanese release:
 
-* It doesn't work if your devices uses the official Nintendo Game Boy or Game Boy Color boot sequence
+* It doesn't work if your device uses the Nintendo's original Game Boy or Game Boy Color boot sequence
 * You can't turn rumble off if you don't want it enabled
 
-The first is an issue with the header: the RHDN patch changes the cart's hardware identifier in the header, but it doesn't change the header checksum value which is validated in the official boot sequence. This is mostly a problem on the Analogue Pocket OpenFPGA cores or if you flash the patched rom to a single-game flash cart & run it on original hardware. It's an easy fix: change the header checksum to the correct value.
+The first is an issue with the header: the RHDN patch changes the cart's hardware identifier in the header, which tells emulators that the game has rumble, but it doesn't change [the stored header checksum](https://gbdev.io/pandocs/The_Cartridge_Header.html#014d--header-checksum) that is validated during [the official boot sequence.](https://gbdev.io/pandocs/Power_Up_Sequence.html) This is mostly a problem on the Analogue Pocket OpenFPGA cores or if you flash the patched rom to a single-game flash cart & run it on original hardware. It's also an easy fix: change the stored header checksum to the correct value.
 
 The second issue is slightly more involved: the Japanese release contained a 3rd menu item on the main menu screen that let you toggle rumble on and off.
 
 ![jpn_release.png](imgs/jpn_release.png)
 
-That menu item is still technically there in the international releases. You just can't see or select it.
+And that menu item is still technically there in the international releases. You just can't see or select it.
 
-In order to make use of it, you need to change the value that tells the code how many menu items are present, as well as load in new graphics & swap them when you toggle the menu. (The original code did toggle one graphics tile. But it was in the middle of the line &mdash; hardly useful for an on/off indicator.)
+In order to make use of it, you need to change the value that tells the code how many menu items are present. And if you want to be able to tell what state it's in, you need to load in new graphics & swap them when you toggle the menu. (The original code did toggle one graphics tile. But it was in the middle of the line &mdash; hardly useful for an on/off indicator.)
+
+And with this patch applied, that's what you get:
 
 ![rumble_on.png](imgs/rumble_on.png) ![rumble_off.png](imgs/rumble_off.png)
 
 ### Are There Any Limitations?
 
-There's just one, really. If you check various lists, you'll see that _Legend of the River King 2_ is marked as a Super Game Boy enhanced game but nobody seems sure how it's enhanced. And that's because, though the system is able to detect that it's running in a Super Game Boy, what this does is cause the system to disable rumble. And since rumble wasn't included in the international releases&hellip;
+There's just one, really. If you check various lists, you'll see that _Legend of the River King 2_ is marked as a Super Game Boy enhanced game but nobody seems sure how it's enhanced. And that's because, though the system is able to detect that it's running in a Super Game Boy, what it does when it detects a SGB is lock the rumble feature into the "off" state. And since rumble wasn't included in the international releases&hellip;
 
-In keeping with that, this code does still show the third menu item when played on a Super Game Boy. But, similar to the Japanese release, changing it from "Off" is disabled.
+In keeping with that, this patch causes the game to show the third menu item when played on a Super Game Boy. But, similar to the Japanese release, changing it from "off" is disabled.
 
 ![sgb.png](imgs/sgb.png)
