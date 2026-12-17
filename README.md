@@ -6,11 +6,11 @@ When _Kawa no Nushi Tsuri 4_ was released in Japan, it came in a large yellow ca
 
 ![big_yellow_cart.png](imgs/big_yellow_cart.png)
 
-When it was localised for international markets as _Legend of the River King 2_, it lost something in the process:
+When it was localised for international markets as _Legend of the River King 2_, it lost something in the process.
 
 ![us_release.png](imgs/us_release.png)
 
-But even though the rumble hardware for it wasn't included, the code for it was still there. If the rom was flashed onto a cart like the one from [InsideGadgets](https://shop.insidegadgets.com/product/gameboy-4mb-32kb-fram-flash-cart-ultra-low-power/), it would rumble. And if the rom file was played on a third-party system that supported rumble, then that system would rumble as long as the system was aware that it _should_ rumble.
+But even though the rumble hardware for it wasn't included, the code for it was still there. If the unmodified rom is flashed onto a cart like the one from [InsideGadgets](https://shop.insidegadgets.com/product/gameboy-4mb-32kb-fram-flash-cart-ultra-low-power/), it will rumble. And if the rom file is played on a third-party system that supports rumble, then that system will rumble as long as the system is aware that it _should_ rumble.
 
 And that's what this patch does: make third-party systems aware that it should rumble, as well as restoring the deleted main menu item that lets you turn rumble off.
 
@@ -24,7 +24,7 @@ No.
 
 ## What Does It Do?
 
-In essence, Legend of the River King 2 still supports rumble. But [the cartridge header,](https://gbdev.io/pandocs/The_Cartridge_Header.html) which tells various aftermarket systems what hardware on the cartridge it needs to emulate, doesn't identifiy it as supporting rumble. This patch changes the header to report that the cart has rumble hardware & re-enables the hidden menu item that let you toggle it on & off at the start.
+In essence, Legend of the River King 2 still supports rumble. But [the cartridge header,](https://gbdev.io/pandocs/The_Cartridge_Header.html) which is what aftermarket systems use to determine the hardware on the cartridge that they need to emulate, doesn't identify it as supporting rumble. This patch changes the header to report that the cart has rumble hardware & re-enables the hidden menu item that let you toggle it on & off at the start.
 
 ### What Does This Add That the Patch Up On romhacking.net Doesn't Have?
 
@@ -33,7 +33,7 @@ The patch on RHDN has two issues that make it slightly less than the original Ja
 * It doesn't work if your device uses the Nintendo's original Game Boy or Game Boy Color boot sequence
 * You can't turn rumble off if you don't want it enabled
 
-The first is an issue with the header: the RHDN patch changes the cart's hardware identifier in the header, which tells emulators that the game has rumble, but it doesn't change [the stored header checksum](https://gbdev.io/pandocs/The_Cartridge_Header.html#014d--header-checksum) that is validated during [the official boot sequence.](https://gbdev.io/pandocs/Power_Up_Sequence.html) This is mostly a problem on the Analogue Pocket OpenFPGA cores or if you flash the patched rom to a single-game flash cart & run it on original hardware. It's also an easy fix: change the stored header checksum to the correct value.
+The first is an issue with the header: the RHDN patch changes the cart's hardware identifier in the header, but it doesn't change [the stored header checksum](https://gbdev.io/pandocs/The_Cartridge_Header.html#014d--header-checksum) that is validated during [the official boot sequence.](https://gbdev.io/pandocs/Power_Up_Sequence.html) This is mostly a problem on the Analogue Pocket's OpenFPGA cores or if you flash the patched rom to a single-game flash cart & run it on original hardware. It's also an easy fix: all you need to do is change the stored header checksum to the correct value.
 
 The second issue is slightly more involved: the Japanese release contained a 3rd menu item on the main menu screen that let you toggle rumble on and off.
 
