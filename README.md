@@ -1,4 +1,4 @@
-# Legend of the River King 2 (Rumble Restoration)
+# Legend of the River King 2 (Rumble Redux)
 
 ## What This Is
 
@@ -26,9 +26,9 @@ No.
 
 In essence, Legend of the River King 2 still supports rumble. But [the cartridge header,](https://gbdev.io/pandocs/The_Cartridge_Header.html) which is what aftermarket systems use to determine the hardware on the cartridge that they need to emulate, doesn't identify it as supporting rumble. This patch changes the header to report that the cart has rumble hardware & re-enables the hidden menu item that let you toggle it on & off at the start.
 
-### What Does This Add That the Patch Up On romhacking.net Doesn't Have?
+### What Does This Add That the 2024 Patch Up On romhacking.net Doesn't Have?
 
-The patch on RHDN has two issues that make it slightly less than the original Japanese release:
+The older patch on RHDN has two issues that make it slightly less than the original Japanese release:
 
 * It doesn't work if your device uses the Nintendo's original Game Boy or Game Boy Color boot sequence
 * You can't turn rumble off if you don't want it enabled
